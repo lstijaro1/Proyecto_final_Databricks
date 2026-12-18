@@ -1,0 +1,86 @@
+{
+  "name": "Job_Telemetria",
+  "email_notifications": {
+    "no_alert_for_skipped_runs": false
+  },
+  "webhook_notifications": {},
+  "timeout_seconds": 0,
+  "max_concurrent_runs": 1,
+  "tasks": [
+    {
+      "task_key": "Bronce_Telemetria",
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/ltijaroo@ucentral.edu.co/Proyecto_final_Databricks/ProductosDeDatos/Telemetria/resources/notebook/1.Nb_Bronce_Telemetria",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "Plata_Telemetria",
+      "depends_on": [
+        {
+          "task_key": "Bronce_Telemetria"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/ltijaroo@ucentral.edu.co/Proyecto_final_Databricks/ProductosDeDatos/Telemetria/resources/notebook/2.Nb_Plata_Telemetria",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    },
+    {
+      "task_key": "Oro_Telemetria",
+      "depends_on": [
+        {
+          "task_key": "Plata_Telemetria"
+        }
+      ],
+      "run_if": "ALL_SUCCESS",
+      "notebook_task": {
+        "notebook_path": "/Workspace/Users/ltijaroo@ucentral.edu.co/Proyecto_final_Databricks/ProductosDeDatos/Telemetria/resources/notebook/3.Nb_Oro_Telemetria",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 0,
+      "email_notifications": {},
+      "webhook_notifications": {},
+      "disabled": false
+    }
+  ],
+  "queue": {
+    "enabled": true
+  },
+  "parameters": [
+    {
+      "name": "catalogo",
+      "default": "telemetria"
+    },
+    {
+      "name": "volumen",
+      "default": "eventos"
+    },
+    {
+      "name": "volumen_checkpoints",
+      "default": "checkpoints"
+    }
+  ],
+  "performance_target": "PERFORMANCE_OPTIMIZED",
+  "parent_path": "/Workspace/Users/ltijaroo@ucentral.edu.co",
+  "triggers": [
+    {
+      "pause_status": "PAUSED",
+      "file_arrival": {
+        "url": "/Volumes/telemetria/landing/eventos/",
+        "min_time_between_triggers_seconds": 60,
+        "wait_after_last_change_seconds": 60
+      }
+    }
+  ]
+}
