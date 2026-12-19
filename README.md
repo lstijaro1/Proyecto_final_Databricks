@@ -45,5 +45,4 @@ Implementar dos productos de datos utilizando la arquitectura Medallón (Bronce,
 
 ## Autor
 
-Larry Tijaro  
-Ingeniero Electrónico | Magíster en Analítica de Datos
+Larry Tijaro
